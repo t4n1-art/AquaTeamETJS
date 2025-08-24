@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Energía Hidráulica - AquaTeam EJTS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #93c5fd 100%);
+        }
+        .wave-shape {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+            transform: rotate(180deg);
+        }
+        .wave-shape svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 80px;
+        }
+        .wave-shape .shape-fill {
+            fill: #F9FAFB;
+        }
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .progress-bar {
+            height: 6px;
+            background: #e0e7ff;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: #3b82f6;
+            border-radius: 3px;
+            transition: width 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Header with Logo -->
+    <header class="hero-gradient text-white py-8 relative">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center mb-6 md:mb-0">
+                    <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mr-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="#3b82f6" class="w-10 h-10">
+                            <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0112 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 013.498 1.307 4.491 4.491 0 011.307 3.497A4.49 4.49 0 0121.75 12a4.49 4.49 0 01-1.549 3.397 4.491 4.491 0 01-1.307 3.497 4.491 4.491 0 01-3.497 1.307A4.49 4.49 0 0112 21.75a4.49 4.49 0 01-3.397-1.549 4.49 4.49 0 01-3.498-1.306 4.491 4.491 0 01-1.307-3.498A4.49 4.49 0 012.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 011.307-3.497 4.49 4.49 0 013.497-1.307zm7.007 6.387a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold">AquaTeam EJTS</h1>
+                        <p class="text-blue-100">Grupo 3 - Presentación de Física</p>
+                    </div>
+                </div>
+                <nav class="flex flex-wrap justify-center gap-4 md:gap-6">
+                    <a href="#introduccion" class="hover:text-blue-200 transition px-3 py-1 rounded-full hover:bg-blue-900/30">Introducción</a>
+                    <a href="#funcionamiento" class="hover:text-blue-200 transition px-3 py-1 rounded-full hover:bg-blue-900/30">Funcionamiento</a>
+                    <a href="#beneficios" class="hover:text-blue-200 transition px-3 py-1 rounded-full hover:bg-blue-900/30">Beneficios</a>
+                    <a href="#futuro" class="hover:text-blue-200 transition px-3 py-1 rounded-full hover:bg-blue-900/30">Futuro</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-8 right-8 bg-blue-600 text-white w-12 h-12 rounded-full shadow-lg flex items-center justify-center opacity-0 invisible transition-all duration-300 hover:bg-blue-700">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-6 h-6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+        </svg>
+    </button>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-12">
+        <!-- What is Energy Section -->
+        <section class="mb-20 fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4">¿Qué es la Energía?</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Fundamentos básicos y su importancia en nuestra vida</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 items-center mb-12">
+                <div>
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4">Definición de Energía</h3>
+                    <p class="text-gray-700 mb-4">La energía se define como la capacidad de realizar trabajo o producir cambios. Es un concepto fundamental en física que explica cómo los objetos interactúan y se transforman en el universo.</p>
+                    <p class="text-gray-700 mb-6">Todas las actividades humanas y naturales requieren energía. Desde el movimiento de nuestros cuerpos hasta el funcionamiento de las ciudades, la energía es el motor que impulsa nuestro mundo.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                        <p class="text-blue-800 font-medium">"La energía no se crea ni se destruye, solo se transforma." - Primera Ley de la Termodinámica</p>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                    <img src="https://www.foronuclear.org/wp-content/uploads/2010/06/energia-854x465.jpg?x44548" alt="Concepto de energía" class="w-full h-auto hover:scale-105 transition duration-500">
+                </div>
+            </div>
+
+            <!-- Energy Timeline -->
+            <div class="bg-blue-50 p-8 rounded-xl">
+                <h3 class="text-2xl font-semibold text-blue-800 mb-6 text-center">Línea de Tiempo de las Fuentes de Energía</h3>
+                <div class="relative">
+                    <!-- Timeline line -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-blue-400"></div>
+                    
+                    <!-- Timeline items -->
+                    <div class="mb-8 flex justify-between items-center w-full">
+                        <div class="w-5/12"></div>
+                        <div class="w-5 h-5 rounded-full bg-blue-600 z-10"></div>
+                        <div class="bg-white p-4 rounded-lg shadow-md w-5/12">
+                            <h4 class="font-bold text-blue-800">Prehistoria</h4>
+                            <p>Energía muscular humana y animal, fuego con biomasa</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8 flex justify-between items-center w-full flex-row-reverse">
+                        <div class="w-5/12"></div>
+                        <div class="w-5 h-5 rounded-full bg-blue-600 z-10"></div>
+                        <div class="bg-white p-4 rounded-lg shadow-md w-5/12 text-right">
+                            <h4 class="font-bold text-blue-800">Siglo III a.C.</h4>
+                            <p>Uso de la energía eólica en veleros y molinos de viento primitivos en Mesopotamia y Egipto.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8 flex justify-between items-center w-full">
+                        <div class="w-5/12"></div>
+                        <div class="w-5 h-5 rounded-full bg-blue-600 z-10"></div>
+                        <div class="bg-white p-4 rounded-lg shadow-md w-5/12">
+                            <h4 class="font-bold text-blue-800">Siglo XVIII</h4>
+                            <p>Revolución Industrial - desarrollo de la máquina de vapor → uso masivo de carbón como fuente de energía térmica.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8 flex justify-between items-center w-full flex-row-reverse">
+                        <div class="w-5/12"></div>
+                        <div class="w-5 h-5 rounded-full bg-blue-600 z-10"></div>
+                        <div class="bg-white p-4 rounded-lg shadow-md w-5/12 text-right">
+                            <h4 class="font-bold text-blue-800">Siglo XIX</h4>
+                            <p>Petróleo y electricidad (primera central hidroeléctrica en 1882)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8 flex justify-between items-center w-full">
+                        <div class="w-5/12"></div>
+                        <div class="w-5 h-5 rounded-full bg-blue-600 z-10"></div>
+                        <div class="bg-white p-4 rounded-lg shadow-md w-5/12">
+                            <h4 class="font-bold text-blue-800">Siglo XX</h4>
+                            <p>Energía nuclear (década de 1950), expansión de energías renovables</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8 flex justify-between items-center w-full flex-row-reverse">
+                        <div class="w-5/12"></div>
+                        <div class="w-5 h-5 rounded-full bg-blue-600 z-10"></div>
+                        <div class="bg-white p-4 rounded-lg shadow-md w-5/12 text-right">
+                            <h4 class="font-bold text-blue-800">Siglo XXI</h4>
+                            <p>Avances en energía solar, eólica y nuevas tecnologías sostenibles</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Introduction Section -->
+        <section id="introduccion" class="mb-20 fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4">Energía Hidráulica</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">La fuerza del agua como fuente de energía limpia y renovable para un futuro sostenible</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4">¿Qué es la energía hidráulica?</h3>
+                    <p class="text-gray-700 mb-4">La energía hidráulica es aquella que se obtiene del aprovechamiento de la energía cinética y potencial de las corrientes de agua, saltos de agua o mareas. Es una de las fuentes de energía más antiguas utilizadas por el ser humano y actualmente representa una de las principales fuentes de energía renovable en el mundo.</p>
+                    <p class="text-gray-700 mb-6">Esta energía se convierte en electricidad en centrales hidroeléctricas que capturan la energía del agua en movimiento para hacer girar turbinas que generan electricidad. Es una fuente limpia que no produce emisiones directas de gases de efecto invernadero.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg border-l-4 border-blue-500">
+                        <p class="text-blue-800 font-medium">"El agua es el vehículo de la naturaleza." - Leonardo da Vinci</p>
+                    </div>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition duration-300">
+                    <img src="https://ecoagroconstruccion.wordpress.com/wp-content/uploads/2015/09/energia-hidraulica.jpeg?w=640" alt="Represa hidroeléctrica" class="w-full h-auto hover:scale-105 transition duration-500">
+                </div>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="mt-16 grid md:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <div class="text-4xl font-bold text-blue-600 mb-2">16%</div>
+                    <p class="text-gray-600">De la electricidad mundial proviene de energía hidráulica</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <div class="text-4xl font-bold text-blue-600 mb-2">60+</div>
+                    <p class="text-gray-600">Países dependen mayoritariamente de energía hidroeléctrica</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <div class="text-4xl font-bold text-blue-600 mb-2">90%</div>
+                    <p class="text-gray-600">Eficiencia en la conversión de energía</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md text-center">
+                    <div class="text-4xl font-bold text-blue-600 mb-2">100</div>
+                    <p class="text-gray-600">Años de vida útil de una central hidroeléctrica</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="funcionamiento" class="mb-20 fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4">¿Cómo funciona?</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Desde los antiguos molinos hasta las modernas centrales hidroeléctricas</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#3b82f6" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-800">Molinos hidráulicos tradicionales</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">Los molinos hidráulicos son las formas más antiguas de aprovechar la energía del agua. Consisten en una rueda con paletas que gira por la acción del agua corriente. Esta energía mecánica se utilizaba directamente para moler grano, aserrar madera o forjar metales.</p>
+                    <div class="rounded-lg overflow-hidden">
+                        <img src="https://niixer.com/wp-content/uploads/2023/10/Portada-1.webp" alt="Molino hidráulico tradicional" class="w-full h-auto">
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-100 p-3 rounded-full mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#3b82f6" class="w-6 h-6">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-semibold text-blue-800">Centrales hidroeléctricas modernas</h3>
+                    </div>
+                    <p class="text-gray-700 mb-4">Las centrales hidroeléctricas modernas capturan la energía del agua almacenada en represas. El agua cae por tuberías forzadas haciendo girar turbinas conectadas a generadores que producen electricidad. La energía generada se transporta luego a través de la red eléctrica.</p>
+                    <div class="rounded-lg overflow-hidden">
+                        <img src="https://www.sectorelectricidad.com/wp-content/uploads/2016/06/la-central-hidroelectrica-de-xiangjiaba.jpg" alt="Central hidroeléctrica moderna" class="w-full h-auto">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-blue-50 p-8 rounded-xl">
+                <h3 class="text-2xl font-semibold text-blue-800 mb-6 text-center">Proceso de generación de energía hidroeléctrica</h3>
+                <div class="grid md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#3b82f6" class="w-8 h-8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                            </svg>
+                        </div>
+                        <h4 class="font-medium text-blue-800">1. Almacenamiento</h4>
+                        <p class="text-sm text-gray-600">El agua se acumula en un embalse creado por una represa</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#3b82f6" class="w-8 h-8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-medium text-blue-800">2. Caída controlada</h4>
+                        <p class="text-sm text-gray-600">El agua se libera y cae por tuberías forzadas</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#3b82f6" class="w-8 h-8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 14.25v2.25m3-4.5v4.5m3-6.75v6.75m3-9v9M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-medium text-blue-800">3. Generación</h4>
+                        <p class="text-sm text-gray-600">El agua hace girar turbinas conectadas a generadores</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#3b82f6" class="w-8 h-8">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5.636 5.636a9 9 0 1012.728 0M12 3v9" />
+                            </svg>
+                        </div>
+                        <h4 class="font-medium text-blue-800">4. Distribución</h4>
+                        <p class="text-sm text-gray-600">La electricidad se envía a la red para su consumo</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Additional Information Section -->
+        <section class="mb-20 fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4">Más sobre Energía Hidráulica</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Información detallada y aspectos técnicos</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4">Tipos de Centrales Hidroeléctricas</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-medium text-blue-800 mb-2">Centrales de Embalse</h4>
+                            <p class="text-gray-700">Utilizan una represa para almacenar agua en un embalse. La electricidad se genera liberando agua del embalse a través de turbinas. Son las más comunes y pueden regular el flujo según la demanda.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-blue-800 mb-2">Centrales de Pasada</h4>
+                            <p class="text-gray-700">Aprovechan el flujo natural del río sin necesidad de un embalse grande. Tienen menor impacto ambiental pero dependen del caudal disponible en cada momento.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-blue-800 mb-2">Centrales de Bombeo</h4>
+                            <p class="text-gray-700">Funcionan como baterías gigantes. Usan energía excedente para bombear agua a un embalse superior y luego generan electricidad cuando se necesita, dejando caer el agua.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4">Componentes Principales</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-medium text-blue-800 mb-1">Represa</h4>
+                            <p class="text-gray-700">Estructura que retiene el agua creando un embalse. Puede ser de hormigón, tierra o roca.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-blue-800 mb-1">Turbinas</h4>
+                            <p class="text-gray-700">Dispositivos que convierten la energía cinética del agua en energía mecánica. Los tipos principales son Kaplan, Francis y Pelton.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-blue-800 mb-1">Generadores</h4>
+                            <p class="text-gray-700">Convierten la energía mecánica de las turbinas en energía eléctrica mediante principios electromagnéticos.</p>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-blue-800 mb-1">Transformadores</h4>
+                            <p class="text-gray-700">Elevan el voltaje de la electricidad generada para su transporte eficiente a través de la red eléctrica.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-blue-50 p-8 rounded-xl">
+                <h3 class="text-2xl font-semibold text-blue-800 mb-6 text-center">Datos Históricos Relevantes</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-medium text-blue-800 mb-3">Orígenes Antiguos</h4>
+                        <p class="text-gray-700 mb-4">Los primeros registros de uso de energía hidráulica se remontan a la antigua Grecia, donde se utilizaban ruedas hidráulicas para moler grano alrededor del siglo III a.C.</p>
+                        <p class="text-gray-700">Durante la Revolución Industrial, la energía hidráulica fue fundamental para el desarrollo de fábricas textiles y metalúrgicas antes de la expansión del vapor.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-medium text-blue-800 mb-3">Desarrollo Moderno</h4>
+                        <p class="text-gray-700 mb-4">La primera central hidroeléctrica moderna se construyó en 1882 en Appleton, Wisconsin, Estados Unidos, generando energía para iluminación.</p>
+                        <p class="text-gray-700">La Presa Hoover, completada en 1936, fue un hito de ingeniería que demostró el potencial a gran escala de la energía hidroeléctrica.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Benefits Section -->
+        <section id="beneficios" class="mb-20 fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4">Beneficios de la energía hidráulica</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Por qué es clave para un futuro energético sostenible</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="bg-green-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#10b981" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-800 mb-3">Energía limpia</h3>
+                    <p class="text-gray-700">No produce emisiones directas de gases de efecto invernadero durante su operación, ayudando a combatir el cambio climático.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="bg-green-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#10b981" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 01.75-.75h3a.75.75 0 01.75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349m-16.5 11.65V9.35m0 0a3.001 3.001 0 003.75-.615A2.993 2.993 0 009.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 002.25 1.016c.896 0 1.7-.393 2.25-1.016a3.001 3.001 0 003.75.614m-16.5 0a3.004 3.004 0 01-.621-4.72L4.318 3.44A1.5 1.5 0 015.378 3h13.243a1.5 1.5 0 011.06.44l1.19 1.189a3 3 0 01-.621 4.72m-13.5 8.65h3.75a.75.75 0 00.75-.75V13.5a.75.75 0 00-.75-.75H6.75a.75.75 0 00-.75.75v3.75c0 .415.336.75.75.75z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-800 mb-3">Renovable y sostenible</h3>
+                    <p class="text-gray-700">El agua es un recurso que se renueva constantemente a través del ciclo hidrológico, asegurando un suministro continuo.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="bg-green-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#10b981" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.307l.776 2.898m0 0l3.182-5.511m-3.182 5.51l-5.511-3.181" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-800 mb-3">Alta eficiencia</h3>
+                    <p class="text-gray-700">Las centrales hidroeléctricas pueden convertir hasta el 90% de la energía del agua en electricidad, mucho más que otras fuentes.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="bg-green-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#10b981" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-800 mb-3">Flexibilidad operativa</h3>
+                    <p class="text-gray-700">Pueden ajustar rápidamente su producción para satisfacer la demanda eléctrica, actuando como reserva para la red.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="bg-green-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#10b981" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 01-6.364 0M21 12a9 9 0 11-18 0 9 9 0 0118 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-800 mb-3">Desarrollo económico</h3>
+                    <p class="text-gray-700">Genera empleos locales en construcción y mantenimiento, y puede proporcionar agua para riego y consumo humano.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md card-hover transition duration-300">
+                    <div class="bg-green-100 p-3 rounded-full w-12 h-12 flex items-center justify-center mb-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#10b981" class="w-6 h-6">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12a7.5 7.5 0 0015 0m-15 0a7.5 7.5 0 1115 0m-15 0H3m16.5 0H21m-1.5 0H12m-8.457 3.077l1.41-.513m14.095-5.13l1.41-.513M5.106 17.785l1.15-.964m11.49-9.642l1.149-.964M7.501 19.795l.75-1.3m7.5-12.99l.75-1.3m-6.063 16.658l.26-1.477m2.605-14.482l.26-1.477m0 17.726l-.26-1.477M10.698 4.614l-.26-1.477M16.5 19.794l-.75-1.299M7.5 4.205L12 12m6.894 5.785l-1.149-.964M6.256 7.178l-1.15-.964m15.352 8.864l-1.41-.513M4.954 9.435l-1.41-.514M12.002 12l-3.75 6.495" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-blue-800 mb-3">Larga vida útil</h3>
+                    <p class="text-gray-700">Las centrales hidroeléctricas pueden operar durante 50-100 años con mantenimiento adecuado, proporcionando energía estable a largo plazo.</p>
+                </div>
+            </div>
+            
+            <div class="bg-blue-800 text-white p-8 rounded-xl">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-2xl font-semibold mb-4">Impacto global de la energía hidráulica</h3>
+                        <p class="mb-4">La energía hidroeléctrica es la mayor fuente de electricidad renovable en el mundo, representando aproximadamente el 16% de la generación eléctrica global. Países como Noruega, Brasil y Canadá obtienen más del 60% de su electricidad de esta fuente limpia.</p>
+                        <p>Además de generar electricidad, los embalses creados por las represas hidroeléctricas pueden proporcionar control de inundaciones, suministro de agua y oportunidades recreativas, multiplicando sus beneficios para las comunidades.</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-lg">
+                        <img src="https://blogs.iadb.org/energia/wp-content/uploads/sites/16/2023/02/shutterstock_1997751206.jpg" class="w-full h-auto rounded-lg">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Comparison Section -->
+            <div class="mt-16 bg-white p-8 rounded-xl shadow-lg">
+                <h3 class="text-2xl font-semibold text-blue-800 mb-6 text-center">Comparación con otras fuentes de energía</h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Energía Hidráulica</span>
+                            <span class="text-blue-600 font-bold">90% eficiencia</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 90%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Energía Solar</span>
+                            <span class="text-blue-600 font-bold">20-25% eficiencia</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 25%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Energía Eólica</span>
+                            <span class="text-blue-600 font-bold">35-45% eficiencia</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <span class="font-medium">Carbón</span>
+                            <span class="text-blue-600 font-bold">33-40% eficiencia</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Disadvantages Section -->
+        <section id="desventajas" class="mb-20 fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4">Desventajas de la energía hidráulica</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Consideraciones importantes sobre su implementación</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4">Impacto Ambiental</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-red-100 p-2 rounded-full mr-4 flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Alteración de ecosistemas</h4>
+                                <p class="text-gray-700">Las represas modifican el curso natural de los ríos, afectando la flora y fauna acuática.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-red-100 p-2 rounded-full mr-4 flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Desplazamiento de comunidades</h4>
+                                <p class="text-gray-700">La construcción de grandes embalses puede requerir reubicar poblaciones enteras.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-red-100 p-2 rounded-full mr-4 flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Emisión de metano</h4>
+                                <p class="text-gray-700">La vegetación sumergida en los embalses produce metano, un gas de efecto invernadero.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4">Limitaciones y Desafíos</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-red-100 p-2 rounded-full mr-4 flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Dependencia climática</h4>
+                                <p class="text-gray-700">Las sequías pueden reducir significativamente la capacidad de generación.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-red-100 p-2 rounded-full mr-4 flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"極端天氣事件" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Alto costo inicial</h4>
+                                <p class="text-gray-700">La construcción de centrales hidroeléctricas requiere grandes inversiones.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-red-100 p-2 rounded-full mr-4 flex-shrink-0">
+                                <svg xmlns="http://极端的天气事件.org/2000/svg" class="h-5 w-5 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Impacto visual y territorial</h4>
+                                <p class="text-gray-700">Las grandes represas modifican dramáticamente el paisaje y ocupan extensas áreas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-blue-100 p-8 rounded-xl">
+                <h3 class="text-2xl font-semibold text-blue-800 mb-6 text-center">Reducción de Desventajas</h3>
+                <p class="text-gray-700 mb-4 text-center">A pesar de estas desventajas, existen estrategias para minimizar los impactos negativos:</p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 极端的天气事件" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 极端的天气事件 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-medium text-blue-800">Evaluaciones de impacto</h4>
+                        <p class="text-sm text-gray-600">Estudios exhaustivos previos a la construcción</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-white w-16极端的天气事件16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                        </div>
+                        <h4 class="font-medium text-blue-800">Tecnologías de paso de peces</h4>
+                        <p class="text-sm text-gray-600">Sistemas que permiten la migración de especies acuáticas</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a极端的天气事件 0 00-2-2H6a2 2 0 00-2 2v6a极端的天气事件 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-medium text-blue-800">Centrales de menor escala</h4>
+                        <p class="text-sm text-gray-600">Mini-hidráulicas con menor impacto ambiental</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Future Section -->
+        <section id="futuro" class="mb-20 fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4">El futuro de la energía hidráulica</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Innovaciones y potencial para transformar nuestro mundo</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4">Tendencias tecnológicas</h3>
+                    <div class="space-y-6">
+                        <div class="flex">
+                            <div class="bg-blue-100 p-3 rounded-full h-12 w-12 flex-shrink-0 flex items-center justify-center mr-4">
+                                <span class="text-blue-800 font-bold">1</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Turbinas más eficientes</h4>
+                                <p class="text-gray-700">Nuevos diseños de turbinas que pueden generar más energía con menos agua y funcionar en un rango más amplio de condiciones.</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="bg-blue-100 p-3 rounded-full h-12 w-12 flex-shrink-0 flex items-center justify-center mr-4">
+                                <span class="text-blue-800 font-bold">2</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Mini y micro hidroeléctricas</h4>
+                                <p class="text-gray-700">Sistemas a pequeña escala que pueden aprovechar pequeños cursos de agua para comunidades rurales o industrias locales.</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="bg-blue-100 p-3 rounded-full h-12 w-12 flex-shrink-0 flex items-center justify-center mr-4">
+                                <span class="text-blue-800 font-bold">3</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Bombeo hidroeléctrico</h4>
+                                <p class="text-gray-700">Sistemas que almacenan energía bombeando agua a embalses superiores cuando hay exceso de energía, para luego generarla cuando se necesita.</p>
+                            </div>
+                        </div>
+                        <div class="flex">
+                            <div class="bg-blue-100 p-3 rounded-full h-12 w-12 flex-shrink-0 flex items-center justify-center mr-4">
+                                <span class="text-blue-800 font-bold">4</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Hidroeléctricas marinas</h4>
+                                <p class="text-gray-700">Aprovechamiento de las corrientes oceánicas y mareas para generar energía de manera constante y predecible.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4">Potencial de crecimiento</h3>
+                    <p class="text-gray-700 mb-4">Aunque la energía hidroeléctrica ya es una fuente importante de energía renovable, su potencial está lejos de estar completamente explotado. Se estima que solo se ha desarrollado alrededor del 25% del potencial hidroeléctrico económicamente viable a nivel mundial.</p>
+                    <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                        <h4 class="font-medium text-blue-800 mb-2">Áreas con mayor potencial:</h4>
+                        <ul class="list-disc list-inside text-gray-700 space-y-1">
+                            <li>África (solo 8% del potencial desarrollado)</li>
+                            <li>Asia (especialmente el sudeste asiático)</li>
+                            <li>América Latina (cuencas amazónicas y andinas)</li>
+                            <li>Pequeñas centrales en zonas rurales de todo el mundo</li>
+                        </ul>
+                    </div>
+                    <p class="text-gray-700">Con innovaciones tecnológicas y enfoques más sostenibles, la energía hidráulica podría duplicar su contribución a la matriz energética global para 2050, desempeñando un papel clave en la transición hacia energías limpias.</p>
+                </div>
+            </div>
+            
+            <div class="bg-gradient-to-r from-blue-500 to-blue-700 text-white p-8 rounded-xl">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h3 class="text-3xl font-bold mb-4">Energía hidráulica y el cambio climático</h3>
+                    <p class="text-xl mb-6">Como la fuente de energía renovable más madura y ampliamente disponible, la energía hidroeléctrica está destinada a desempeñar un papel crucial en la reducción de emisiones y la creación de un futuro energético sostenible.</p>
+                    <div class="inline-block bg-white text-blue-800 px-6 py-3 rounded-full font-medium shadow-md hover:bg-blue-100 transition duration-300">
+                        ¡El poder del agua puede cambiar el mundo!
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Environmental Impact Section -->
+        <section class="mb-20 fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4">Impacto Ambiental y Consideraciones</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Equilibrando beneficios energéticos y sostenibilidad</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-12">
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4">Impactos Positivos</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-green-100 p-2 rounded-full mr-4 flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Reducción de Emisiones</h4>
+                                <p class="text-gray-700">Evita la quema de combustibles fósiles, reduciendo emisiones de CO2 y otros contaminantes.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-green-100 p-2 rounded-full mr-4 flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Control de Inundaciones</h4>
+                                <p class="text-gray-700">Los embalses ayudan a regular el flujo de ríos, previniendo inundaciones en épocas de lluvias intensas.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-green-100 p-2 rounded-full mr-4 flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Suministro de Agua</h4>
+                                <p class="text-gray-700">Proporcionan agua para riego, consumo humano y uso industrial en regiones áridas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-lg">
+                    <h3 class="text-2xl font-semibold text-blue-800 mb-4">Consideraciones Ambientales</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <div class="bg-yellow-100 p-2 rounded-full mr-4 flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Alteración de Ecosistemas</h4>
+                                <p class="text-gray-700">Las represas pueden fragmentar hábitats acuáticos y afectar la migración de peces.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-yellow-100 p-2 rounded-full mr-4 flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Desplazamiento Poblacional</h4>
+                                <p class="text-gray-700">La construcción de grandes embalses puede requerir reubicación de comunidades.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <div class="bg-yellow-100 p-2 rounded-full mr-4 flex-shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-yellow-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-blue-800 mb-1">Emisiones de Metano</h4>
+                                <p class="text-gray-700">La vegetación sumergida en embalses puede producir metano, un gas de efecto invernadero.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="bg-blue-100 p-8 rounded-xl">
+                <h3 class="text-2xl font-semibold text-blue-800 mb-6 text-center">Enfoques Sostenibles</h3>
+                <p class="text-gray-700 mb-4 text-center">Las prácticas modernas buscan minimizar los impactos ambientales mediante:</p>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-medium text-blue-800">Pasos para Peces</h4>
+                        <p class="text-sm text-gray-600">Sistemas que permiten la migración de especies acuáticas</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                        </div>
+                        <h4 class="font-medium text-blue-800">Caudal Ecológico</h4>
+                        <p class="text-sm text-gray-600">Mantenimiento de flujos mínimos para preservar ecosistemas</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="bg-white w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 shadow-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                        </div>
+                        <h4 class="font-medium text-blue-800">Mini-hidráulica</h4>
+                        <p class="text-sm text-gray-600">Proyectos de menor escala con impacto ambiental reducido</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="mb-20 fade-in">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-blue-900 mb-4">Galería visual</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">La belleza y potencia de la energía hidráulica</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-4">
+                <div class="rounded-xl overflow-hidden shadow-lg group">
+                    <img src="https://media.istockphoto.com/id/626349590/es/foto/presa-keystone-en-crep%C3%BAsculo.jpg?s=612x612&w=0&k=20&c=3-ICdug9Vz9hN-05IQibYZhoSfjGIJc-KVuLq9tjvZU=" alt="Central hidroeléctrica" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition duration-300"></div>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-lg group">
+                    <img src="https://img.directindustry.es/images_di/photo-mg/213425-14768993.jpg" alt="Turbinas hidráulicas" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition duration-300"></div>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-lg group">
+                    <img src="https://images.griddo.universitatcarlemany.com/c/cover/q/95/w/752/h/424.87/p/center/f/jpeg/central-hidroelectrica" alt="Represa hidroeléctrica" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition duration-300"></div>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-lg group">
+                    <img src="https://img.freepik.com/foto-gratis/molino-agua-proceso_1161-193.jpg" alt="Molino hidráulico moderno" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition duration-300"></div>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-lg group">
+                    <img src="https://descubrelaenergia.fundaciondescubre.es/files/2013/09/minicentral-650x432.jpg" alt="Central hidroeléctrica pequeña" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition duration-300"></div>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-lg group">
+                    <img src="https://images.unsplash.com/photo-1654083198752-56ff209c8129?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDExfHx8ZW58MHx8fHx8" alt="Energía mareomotriz" class="w-full h-64 object-cover group-hover:scale-105 transition duration-500">
+                    <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-20 transition duration-300"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <div class="mb-6 md:mb-0">
+                    <div class="flex items-center">
+                        <div class="w-12 h-12 bg-blue-600 rounded-full flex items-center justify-center mr-4">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" class="w-6 h-6">
+                                <path fill-rule="evenodd" d="M8.603 3.799A4.49 4.49 0 0112 2.25c1.357 0 2.573.6 3.397 1.549a4.49 4.49 0 013.498 1.307 4.491 4.491 0 011.307 3.497A4.49 4.49 0 0121.75 12a4.49 4.49 0 01-1.549 3.397 4.491 4.491 0 01-1.307 3.497 4.491 4.491 0 01-3.497 1.307A4.49 4.49 0 0112 21.75a4.49 4.49 0 01-3.397-1.549 4.49 4.49 0 01-3.498-1.306 4.491 4.491 0 01-1.307-3.498A4.49 4.49 0 012.25 12c0-1.357.6-2.573 1.549-3.397a4.49 4.49 0 011.307-3.497 4.49 4.49 0 013.497-1.307zm7.007 6.387a.75.75 0 10-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 00-1.06 1.06l2.25 2.25a.75.75 0 001.14-.094l3.75-5.25z" clip-rule="evenodd" />
+                            </svg>
+                        </div>
+                        <h2 class="text-3xl font-bold">AquaTeam EJTS</h2>
+                    </div>
+                </div>
+                
+                <div class="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-6">
+                    <a href="#" class="flex items-center hover:text-blue-400 transition">
+                        <i class="fab fa-instagram text-2xl mr-2"></i>
+                        <span>@aquateam_ETJS</span>
+                    </a>
+                    <a href="#" class="flex items-center hover:text-blue-400 transition">
+                        <i class="fab fa-youtube text-2xl mr-2"></i>
+                        <span>Aqua_Teamyt</span>
+                    </a>
+                    <a href="#" class="flex items-center hover:text-blue-400 transition">
+                        <i class="fas fa-envelope text-2xl mr-2"></i>
+                        <span>contacto@aquateam.com</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8">
+  <p class="text-center text-gray-400 text-sm">
+    © 2025 Estanislao Lopez Diaz. Todos los derechos reservados.
+  </p>
+</div>
+
+                <p class="text-center text-blue-300 mt-2 font-medium">"El futuro del planeta no puede esperar - el cambio hacia energías limpias debe comenzar hoy mismo"</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Back to Top Button
+        const backToTopButton = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Animation Button
+        const playAnimation = document.getElementById('playAnimation');
+        playAnimation.addEventListener('click', () => {
+            playAnimation.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 mr-2 animate-spin"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0l3.181 3.183a8.25 8.25 0 0013.803-3.7M4.031 9.865a8.25 8.25 0 0113.803-3.7l3.181 3.182m0-4.991v4.99" /></svg> Reproduciendo animación...';
+            
+            setTimeout(() => {
+                playAnimation.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-5 h-5 mr-2"><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z" /></svg> Ver animación';
+                alert('Animación completada. ¡Gracias por ver!');
+            }, 3000);
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Animate progress bars on scroll
+        const progressBars = document.querySelectorAll('.progress-fill');
+        
+        const animateOnScroll = () => {
+            progressBars.forEach(bar => {
+                const rect = bar.getBoundingClientRect();
+                const isVisible = (rect.top <= window.innerHeight && rect.bottom >= 0);
+                
+                if (isVisible) {
+                    bar.style.width = bar.getAttribute('data-width') || bar.style.width;
+                }
+            });
+        };
+        
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+</html>
